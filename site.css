@@ -63,7 +63,7 @@ nav a:hover{color:var(--nav-hover);background:var(--nav-hover-bg)}
 .btn.ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
 
 /* vizyon / misyon */
-.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;margin-top:-48px;position:relative;z-index:2}
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0;margin-top:-48px;position:relative;z-index:2}
 .vm article{background:var(--card);padding:32px 34px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.08)}
 .vm article+article{border-left:none}
 @media (max-width:640px){.vm article+article{border-left:1px solid var(--line);border-top:none}}
@@ -94,7 +94,7 @@ figure{margin:0}
 .lead-card h3{font-size:clamp(20px,2.4vw,26px);color:var(--bordo);font-weight:600;margin-bottom:18px}
 
 /* faaliyet alanları */
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px}
 .area{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .area header{background:var(--antrasit);color:var(--on-dark);padding:24px 30px}
 .area header h3{font-size:22px;font-weight:600}
@@ -141,3 +141,27 @@ figure{margin:0}
 footer.site{background:var(--antrasit-2);color:var(--on-dark-muted);font-size:14px}
 footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
 .demo-note{background:var(--bordo-soft);color:var(--bordo);font-size:13px;text-align:center;padding:6px 16px}
+
+/* telefon iyileştirmeleri */
+section[id],article[id]{scroll-margin-top:72px}
+@media (max-width:640px){
+  section.block{padding-block:56px}
+  .hero .wrap{padding-block:64px 88px}
+  .vm article{padding:24px 22px}
+  .vm p{font-size:17.5px}
+  .lead-card h3{font-size:19px}
+  .cards li{padding:18px 18px}
+  .cards li:first-child{font-size:17px}
+  .pts li{padding:12px 14px 12px 38px}
+  .pts li::before{left:15px;top:20px;width:9px;height:9px}
+  .pts-row li{padding:14px 16px 14px 40px;font-size:16.5px}
+  .pts-row li::before{left:16px;top:23px}
+  .area header{padding:20px 20px}
+  .area header h3{font-size:19px}
+  .area header p{font-size:13.5px}
+  .area .prose{padding:18px 16px 20px}
+  .addr{padding:26px 22px;font-size:16px}
+  .topbar .wrap{justify-content:center;text-align:center}
+  footer.site .wrap{justify-content:center;text-align:center}
+  .prose .first{font-size:18px}
+}
