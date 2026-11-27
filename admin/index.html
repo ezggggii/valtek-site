@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Valtek Kontrol Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bordo:#7b1c2c; --bordo-deep:#5c1220; --bordo-soft:#f5e9eb;
+  --antrasit:#2e3135; --bg:#f4f4f5; --card:#fff; --fg:#26282b; --muted:#5d6166; --line:#dcdce0;
+  --ok:#1f6b3a; --ok-soft:#e5f3ea; --err:#a1261b; --err-soft:#fbe9e7;
+  --display:"Lexend","Segoe UI",system-ui,sans-serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.25}
+button{font:600 14px var(--display);cursor:pointer;border-radius:5px;border:1px solid var(--line);background:#fff;color:var(--fg);padding:8px 12px}
+button:hover{border-color:var(--bordo);color:var(--bordo)}
+button.primary{background:var(--bordo);border-color:var(--bordo);color:#fff}
+button.primary:hover{background:var(--bordo-deep);color:#fff}
+button.primary:disabled{opacity:.55;cursor:not-allowed}
+button.small{padding:5px 9px;font-size:13px}
+button.danger:hover{border-color:var(--err);color:var(--err)}
+:focus-visible{outline:3px solid var(--bordo);outline-offset:2px}
+input,textarea{width:100%;font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;padding:9px 11px;background:#fff}
+textarea{resize:vertical;min-height:70px;overflow:hidden}
+input:focus,textarea:focus{border-color:var(--bordo);outline:none;box-shadow:0 0 0 3px var(--bordo-soft)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:5px;color:var(--antrasit)}
+.hint{font-size:13.5px;color:var(--muted)}
+a{color:var(--bordo)}
+
+/* üst çubuk */
+.bar{position:sticky;top:0;z-index:20;background:var(--antrasit);color:#fff}
+@media (max-width:700px){.bar{position:static}.bar .in{padding:10px 14px;gap:8px}.bar h1{width:100%}.bar button{padding:7px 10px;font-size:13px}}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 20px}
+.bar h1{font-size:17px;font-weight:600;margin-right:auto}
+.bar h1 span{color:#e9b3bd;font-weight:500}
+.bar button{border-color:#555a60;background:transparent;color:#fff}
+.bar button:hover{border-color:#fff;color:#fff}
+.bar button.primary{background:#fff;color:var(--bordo-deep);border-color:#fff}
+.bar button.primary:hover{background:var(--bordo-soft)}
+.dirty{font-size:13.5px;color:#f0c9d0}
+
+.msg{margin:14px 20px 0;padding:12px 16px;border-radius:6px;font-size:15px;display:none}
+.msg.show{display:block}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+.msg.err{background:var(--err-soft);color:var(--err)}
+.msg.info{background:var(--bordo-soft);color:var(--bordo-deep)}
+.msg ul{margin:6px 0 0;padding-left:20px}
+
+/* giriş */
+.login{max-width:620px;margin:48px auto;padding:0 20px}
+.login .box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--bordo);padding:28px}
+.login h2{font-size:22px;margin-bottom:6px}
+.login ol{padding-left:20px;margin:14px 0}
+.login li{margin-bottom:6px}
+.row-inline{display:flex;gap:10px;margin-top:8px}
+.row-inline input{flex:1}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px}
+.check input{width:auto}
+
+/* düzenleyici */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}
+@media (min-width:1150px){.layout.with-preview{grid-template-columns:minmax(0,560px) minmax(0,1fr)}}
+.editor{display:flex;flex-direction:column;gap:18px;min-width:0}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.sec > h2{font-size:16px;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--bordo);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sec > h2 small{font:500 12.5px var(--body);color:var(--muted)}
+.sec .body{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}}
+.cards-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.cards-h b{font-family:var(--display);font-size:14px}
+.cardlist{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.card{border:1px solid var(--line);border-left:4px solid var(--bordo);border-radius:5px;padding:10px 12px;background:#fcfcfd}
+.card.empty{border-left-color:var(--err);background:var(--err-soft)}
+.card.flash{animation:fl 1.2s}
+@keyframes fl{from{background:var(--bordo-soft)}to{background:#fcfcfd}}
+.card .top{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.card .num{font:600 13px var(--display);color:var(--muted);margin-right:auto}
+.addbtn{border-style:dashed;width:100%;padding:10px;color:var(--bordo)}
+.preview{position:sticky;top:70px;height:calc(100vh - 90px);background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:none;flex-direction:column}
+.with-preview .preview{display:flex}
+.preview .ph{padding:8px 12px;border-bottom:1px solid var(--line);font:600 13px var(--display);color:var(--muted);display:flex;justify-content:space-between}
+.preview iframe{border:0;width:100%;flex:1}
+@media (max-width:1149px){.with-preview .preview{position:fixed;inset:60px 0 0 0;height:auto;z-index:15;border-radius:0}}
+.undo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--antrasit);color:#fff;padding:10px 14px;border-radius:6px;display:none;gap:12px;align-items:center;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.undo.show{display:flex}
+.undo button{background:transparent;color:#fff;border-color:#777}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="in">
+  <h1>Valtek <span>Kontrol Paneli</span></h1>
+  <span class="dirty hidden" id="dirty">Kaydedilmemiş değişiklik var</span>
+  <button id="btnPreview" class="hidden" type="button">Önizlemeyi aç</button>
+  <button id="btnReset" class="hidden" type="button">Değişiklikleri geri al</button>
+  <button id="btnSave" class="primary hidden" type="button">Siteye kaydet</button>
+  <button id="btnLogout" class="hidden" type="button">Çıkış</button>
+</div></div>
+
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+<div class="login" id="login">
+  <div class="box">
+    <h2>Panele giriş</h2>
+    <p class="hint">Panel, site dosyalarını GitHub üzerinden günceller. Bunun için bir kez GitHub erişim anahtarı (token) oluşturmanız gerekir.</p>
+    <ol class="hint">
+      <li>GitHub hesabınıza girin ve <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">yeni token oluşturma sayfasını</a> açın.</li>
+      <li><b>Token name:</b> valtek panel. <b>Expiration:</b> istediğiniz süre (ör. 1 yıl).</li>
+      <li><b>Repository access:</b> “Only select repositories” → <b>valtek-site</b>.</li>
+      <li><b>Permissions → Repository permissions → Contents:</b> “Read and write”.</li>
+      <li><b>Generate token</b> deyin, çıkan anahtarı kopyalayıp aşağıya yapıştırın.</li>
+    </ol>
+    <label for="token">GitHub token</label>
+    <div class="row-inline">
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+      <button id="btnLogin" class="primary" type="button">Bağlan</button>
+    </div>
+    <label class="check"><input type="checkbox" id="remember" checked> Bu bilgisayarda hatırla</label>
+  </div>
+</div>
+
+<div class="layout hidden" id="app">
+  <div class="editor" id="editor"></div>
+  <div class="preview" id="preview">
+    <div class="ph"><span>Önizleme (henüz kaydedilmedi)</span><button class="small" id="btnClosePreview" type="button">Kapat</button></div>
+    <iframe id="frame" title="Site önizlemesi"></iframe>
+  </div>
+</div>
+
+<div class="undo" id="undo"><span id="undoText">Kutucuk silindi</span><button class="small" id="btnUndo" type="button">Geri al</button></div>
+
+<script src="render.js"></script>
+<script>
+(function(){
+'use strict';
+var OWNER='ezggggii', REPO='valtek-site', BRANCH='main', API='https://api.github.com';
+var SITE_URL='https://valtekdemo.netlify.app/';
+var R=window.ValtekRender;
+var token='', baseSha=null, saved=null, data=null, lastDeleted=null, undoTimer=null, busy=false;
+
+var $=function(id){return document.getElementById(id)};
+
+// ---------- yardımcılar ----------
+function msg(type, html){var m=$('msg');m.className='msg show '+type;m.innerHTML=html;if(type!=='info')window.scrollTo({top:0,behavior:'smooth'})}
+function clearMsg(){$('msg').className='msg'}
+function escH(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function isDirty(){return saved!==null && JSON.stringify(data)!==saved}
+function b64ToUtf8(b){var bin=atob(b.replace(/\s/g,''));var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(u)}
+
+function gh(path, opts){
+  opts=opts||{};
+  return fetch(API+path,{method:opts.method||'GET',cache:'no-store',
+    headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
+    body:opts.body?JSON.stringify(opts.body):undefined
+  }).then(function(r){
+    return r.text().then(function(t){
+      var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok){var e=new Error((j&&j.message)||('HTTP '+r.status));e.status=r.status;throw e}
+      return j;
+    });
+  });
+}
+function explain(e){
+  if(e.status===401) return 'Token geçersiz veya süresi dolmuş. Çıkış yapıp yeni token girin.';
+  if(e.status===403) return 'Token\'ın bu siteye yazma izni yok. Token ayarlarında “Contents: Read and write” seçili olmalı.';
+  if(e.status===404) return 'valtek-site deposu bulunamadı. Token oluştururken “valtek-site” seçildiğinden emin olun.';
+  if(e.status===409||e.status===422) return 'Site siz düzenlerken başka bir yerden güncellenmiş. Değişikliklerinizi bir yere kopyalayıp sayfayı yenileyin.';
+  if(!e.status) return 'Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.';
+  return 'Beklenmeyen hata: '+escH(e.message);
+}
+
+// ---------- giriş ----------
+function login(t, remember){
+  token=t.trim();
+  if(!token){msg('err','Lütfen token yapıştırın.');return}
+  msg('info','Bağlanılıyor…');
+  gh('/repos/'+OWNER+'/'+REPO+'/git/ref/heads/'+BRANCH).then(function(ref){
+    baseSha=ref.object.sha;
+    return gh('/repos/'+OWNER+'/'+REPO+'/contents/content.json?ref='+baseSha);
+  }).then(function(f){
+    var c=JSON.parse(b64ToUtf8(f.content));
+    if(R.validate(c).length && !c.site) throw new Error('content.json okunamadı');
+    try{ if(remember) localStorage.setItem('valtekToken',token); else localStorage.removeItem('valtekToken'); }catch(e){}
+    data=c; saved=JSON.stringify(c);
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    ['btnSave','btnReset','btnLogout','btnPreview'].forEach(function(id){$(id).classList.remove('hidden')});
+    clearMsg(); build(); refresh();
+  }).catch(function(e){
+    if(!e.status&&window.console)console.error(e);
+    token='';
+    try{localStorage.removeItem('valtekToken')}catch(x){}
+    msg('err',explain(e));
+  });
+}
+
+// ---------- form ----------
+var SECTIONS=[
+  {anchor:'anasayfa', title:'Genel bilgiler', hint:'Üst şerit, iletişim ve alt bilgide görünür', fields:[
+    ['site.company','Firma adı'],['site.city','Şehir (üst şerit)'],['site.email','E-posta'],['site.web','Web adresi'],['hero.title','Açılış görselindeki başlık']]},
+  {anchor:'anasayfa', title:'Vizyon ve Misyon', fields:[
+    ['vision.title','Vizyon başlığı'],['vision.text','Vizyon metni','area'],['mission.title','Misyon başlığı'],['mission.text','Misyon metni','area']]},
+  {key:'about', anchor:'hakkimizda', title:'Hakkımızda', fields:[
+    ['about.menu','Menüdeki adı'],['about.title','Başlık'],['about.lead','Giriş cümlesi (kalın)','area']]},
+  {key:'pioneering', anchor:'onculuklerimiz', title:'Öncülüklerimiz', hint:'İlk kutucuk tam genişlikte ve kalın görünür', fields:[
+    ['pioneering.menu','Menüdeki adı'],['pioneering.title','Başlık'],['pioneering.subtitle','Alt başlık','area']]},
+  {key:'services', anchor:'hizmetlerimiz', title:'Hizmetlerimiz ve Klinik Uzmanlık', fields:[
+    ['services.menu','Menüdeki adı'],['services.title','Başlık'],['services.lead','Giriş cümlesi (kalın)','area']]},
+  {key:'rdn', anchor:'rdn', title:'RDN & TAVI: RDN kutusu', fields:[
+    ['activities.menu','Menüdeki adı (RDN & TAVI)'],['rdn.title','Kutu başlığı'],['rdn.subtitle','Kutu alt başlığı']]},
+  {key:'tavi', anchor:'medtronic', title:'RDN & TAVI: TAVI kutusu', fields:[
+    ['tavi.title','Kutu başlığı'],['tavi.subtitle','Kutu alt başlığı']]},
+  {anchor:'iletisim', title:'İletişim', fields:[
+    ['contact.menu','Menüdeki adı'],['contact.title','Başlık'],['contact.address','Adres (her satır ayrı satırda görünür)','area'],
+    ['contact.mapCaption','Harita kartındaki yazı'],['contact.mapQuery','Google Haritalar\'da aranacak adres']]}
+];
+function get(path){return path.split('.').reduce(function(o,k){return o==null?'':o[k]},data)}
+function set(path,v){var ks=path.split('.'),o=data;for(var i=0;i<ks.length-1;i++){if(!o[ks[i]])o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=v}
+function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+
+function build(){
+  var ed=$('editor'); ed.innerHTML='';
+  SECTIONS.forEach(function(s){
+    var sec=document.createElement('section'); sec.className='sec'; if(s.anchor) sec.dataset.anchor=s.anchor;
+    sec.innerHTML='<h2>'+escH(s.title)+(s.hint?'<small>'+escH(s.hint)+'</small>':'')+'</h2><div class="body"></div>';
+    var body=sec.querySelector('.body');
+    ed.appendChild(sec);
+    s.fields.forEach(function(f){
+      var id='f_'+f[0].replace('.','_'), w=document.createElement('div');
+      w.innerHTML='<label for="'+id+'">'+escH(f[1])+'</label>';
+      var el=document.createElement(f[2]==='area'?'textarea':'input'); el.id=id; el.value=get(f[0])||''; el.dataset.path=f[0];
+      if(f[2]==='area'){el.rows=2}
+      el.addEventListener('input',function(){set(f[0],el.value);if(el.tagName==='TEXTAREA')grow(el);changed()});
+      w.appendChild(el); body.appendChild(w);
+    });
+    if(s.key){
+      var h=document.createElement('div'); h.className='cards-h';
+      h.innerHTML='<b>Metin kutucukları</b><span class="hint" data-count></span>';
+      var ul=document.createElement('ul'); ul.className='cardlist'; ul.dataset.key=s.key;
+      var add=document.createElement('button'); add.type='button'; add.className='addbtn'; add.textContent='+ En alta yeni kutucuk ekle';
+      add.addEventListener('click',function(){insertCard(s.key,data[s.key].cards.length)});
+      body.appendChild(h); body.appendChild(ul); body.appendChild(add);
+      renderCards(s.key);
+    }
+    sec.addEventListener('focusin',function(){if(s.anchor)scrollPreview(s.anchor)});
+  });
+  requestAnimationFrame(function(){ed.querySelectorAll('textarea').forEach(grow)});
+}
+
+function renderCards(key, focusIdx){
+  var ul=document.querySelector('.cardlist[data-key="'+key+'"]'), cards=data[key].cards;
+  ul.innerHTML='';
+  cards.forEach(function(text,i){
+    var li=document.createElement('li'); li.className='card'+(text.trim()?'':' empty');
+    li.innerHTML='<div class="top"><span class="num">'+(i+1)+'. kutucuk</span>'+
+      '<button type="button" class="small" data-a="up" title="Yukarı taşı" aria-label="Yukarı taşı"'+(i===0?' disabled':'')+'>↑</button>'+
+      '<button type="button" class="small" data-a="down" title="Aşağı taşı" aria-label="Aşağı taşı"'+(i===cards.length-1?' disabled':'')+'>↓</button>'+
+      '<button type="button" class="small" data-a="add">+ Altına ekle</button>'+
+      '<button type="button" class="small danger" data-a="del">Sil</button></div>';
+    var ta=document.createElement('textarea'); ta.value=text; ta.rows=2; ta.setAttribute('aria-label',R.sectionName(key)+' '+(i+1)+'. kutucuk');
+    ta.addEventListener('input',function(){cards[i]=ta.value;li.classList.toggle('empty',!ta.value.trim());grow(ta);changed()});
+    li.appendChild(ta);
+    li.querySelector('.top').addEventListener('click',function(e){
+      var a=e.target.dataset&&e.target.dataset.a; if(!a)return;
+      if(a==='up'&&i>0){cards.splice(i-1,0,cards.splice(i,1)[0]);renderCards(key,i-1);changed()}
+      if(a==='down'&&i<cards.length-1){cards.splice(i+1,0,cards.splice(i,1)[0]);renderCards(key,i+1);changed()}
+      if(a==='add'){insertCard(key,i+1)}
+      if(a==='del'){lastDeleted={key:key,i:i,text:cards[i]};cards.splice(i,1);renderCards(key);changed();showUndo()}
+    });
+    ul.appendChild(li);
+  });
+  ul.parentNode.querySelector('[data-count]').textContent=cards.length+' kutucuk';
+  requestAnimationFrame(function(){
+    ul.querySelectorAll('textarea').forEach(grow);
+    if(focusIdx!=null&&ul.children[focusIdx]){var li=ul.children[focusIdx];li.classList.add('flash');li.querySelector('textarea').focus()}
+  });
+}
+function insertCard(key,at){data[key].cards.splice(at,0,'');renderCards(key,at);changed()}
+function showUndo(){
+  $('undoText').textContent=R.sectionName(lastDeleted.key)+': kutucuk silindi';
+  $('undo').classList.add('show'); clearTimeout(undoTimer);
+  undoTimer=setTimeout(function(){$('undo').classList.remove('show');lastDeleted=null},8000);
+}
+$('btnUndo').addEventListener('click',function(){
+  if(!lastDeleted)return; var d=lastDeleted; lastDeleted=null;
+  data[d.key].cards.splice(d.i,0,d.text); renderCards(d.key,d.i); changed(); $('undo').classList.remove('show');
+});
+
+// ---------- önizleme ----------
+var pvTimer=null, pvAnchor=null;
+function previewHtml(){
+  return R.render(data).replace('href="site.css"','href="../site.css"').replace(/src="img\//g,'src="../img/');
+}
+function refresh(){
+  if(!$('app').classList.contains('with-preview'))return;
+  clearTimeout(pvTimer);
+  pvTimer=setTimeout(function(){
+    var f=$('frame'), y=0;
+    try{y=f.contentWindow.scrollY||0}catch(e){}
+    f.onload=function(){try{f.contentWindow.scrollTo(0,y)}catch(e){}};
+    f.srcdoc=previewHtml();
+  },250);
+}
+function scrollPreview(anchor){
+  if(anchor===pvAnchor)return; pvAnchor=anchor;
+  try{var w=$('frame').contentWindow,el=w.document.getElementById(anchor);if(el)w.scrollTo({top:el.getBoundingClientRect().top+w.scrollY-80,behavior:'smooth'})}catch(e){}
+}
+function togglePreview(on){
+  $('app').classList.toggle('with-preview',on);
+  $('btnPreview').textContent=on?'Önizlemeyi kapat':'Önizlemeyi aç';
+  pvAnchor=null; if(on)refresh();
+}
+$('btnPreview').addEventListener('click',function(){togglePreview(!$('app').classList.contains('with-preview'))});
+$('btnClosePreview').addEventListener('click',function(){togglePreview(false)});
+
+function changed(){
+  $('dirty').classList.toggle('hidden',!isDirty());
+  refresh();
+}
+
+// ---------- kaydet ----------
+function save(){
+  if(busy)return;
+  // boş kutucuk / zorunlu alan kontrolü
+  var errs=R.validate(data);
+  if(errs.length){msg('err','<b>Kaydedilmedi.</b> Önce şunları düzeltin:<ul>'+errs.map(function(e){return'<li>'+escH(e)+'</li>'}).join('')+'</ul>');return}
+  if(!isDirty()){msg('info','Kaydedilecek bir değişiklik yok.');return}
+  var html, json=JSON.stringify(data,null,2)+'\n';
+  try{ html=R.render(data); check(html); }
+  catch(e){ msg('err','Sayfa oluşturulurken sorun çıktı, kaydedilmedi: '+escH(e.message)); return }
+
+  busy=true; $('btnSave').disabled=true; $('btnSave').textContent='Kaydediliyor…'; msg('info','Kaydediliyor…');
+  var repo='/repos/'+OWNER+'/'+REPO, newSha;
+  gh(repo+'/git/commits/'+baseSha).then(function(commit){
+    return Promise.all([
+      gh(repo+'/git/blobs',{method:'POST',body:{content:html,encoding:'utf-8'}}),
+      gh(repo+'/git/blobs',{method:'POST',body:{content:json,encoding:'utf-8'}})
+    ]).then(function(b){
+      return gh(repo+'/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree:[
+        {path:'index.html',mode:'100644',type:'blob',sha:b[0].sha},
+        {path:'content.json',mode:'100644',type:'blob',sha:b[1].sha}]}});
+    });
+  }).then(function(tree){
+    return gh(repo+'/git/commits',{method:'POST',body:{message:'Kontrol paneli: içerik güncellendi',tree:tree.sha,parents:[baseSha]}});
+  }).then(function(c){
+    newSha=c.sha;
+    return gh(repo+'/git/refs/heads/'+BRANCH,{method:'PATCH',body:{sha:newSha,force:false}});
+  }).then(function(){
+    baseSha=newSha; saved=JSON.stringify(data); changed();
+    msg('ok','<b>Kaydedildi.</b> Site yaklaşık 1 dakika içinde güncellenir: <a href="'+SITE_URL+'" target="_blank" rel="noopener">'+SITE_URL.replace('https://','')+'</a>');
+  }).catch(function(e){
+    msg('err','<b>Kaydedilmedi.</b> '+explain(e)+' Site eski haliyle çalışmaya devam ediyor.');
+  }).then(function(){busy=false;$('btnSave').disabled=false;$('btnSave').textContent='Siteye kaydet'});
+}
+// Oluşan sayfanın bütün bölümleri ve kutucukları içerdiğini doğrula
+function check(html){
+  var d=new DOMParser().parseFromString(html,'text/html');
+  ['anasayfa','hakkimizda','onculuklerimiz','hizmetlerimiz','faaliyetler','rdn','medtronic','iletisim','mainNav','menuBtn'].forEach(function(id){
+    if(!d.getElementById(id)) throw new Error('bölüm eksik: '+id);
+  });
+  var cnt={about:'#hakkimizda .pts li',pioneering:'#onculuklerimiz .cards li',services:'#hizmetlerimiz .pts-row li',rdn:'#rdn .pts li',tavi:'#medtronic .pts li'};
+  Object.keys(cnt).forEach(function(k){
+    if(d.querySelectorAll(cnt[k]).length!==data[k].cards.length) throw new Error(R.sectionName(k)+' kutucuk sayısı tutmuyor');
+  });
+  if(!/<\/html>\s*$/.test(html)) throw new Error('sayfa sonu eksik');
+}
+
+$('btnSave').addEventListener('click',save);
+$('btnReset').addEventListener('click',function(){
+  if(!isDirty())return;
+  data=JSON.parse(saved); build(); changed(); msg('info','Değişiklikler geri alındı. Site son kaydedilen haliyle duruyor.');
+});
+$('btnLogout').addEventListener('click',function(){
+  if(isDirty()&&!window.confirm('Kaydedilmemiş değişiklikler silinecek. Çıkılsın mı?'))return;
+  try{localStorage.removeItem('valtekToken')}catch(e){}
+  location.reload();
+});
+$('btnLogin').addEventListener('click',function(){login($('token').value,$('remember').checked)});
+$('token').addEventListener('keydown',function(e){if(e.key==='Enter')login($('token').value,$('remember').checked)});
+window.addEventListener('beforeunload',function(e){if(isDirty()){e.preventDefault();e.returnValue=''}});
+
+// Genişlik değişince (önizleme açılınca, pencere daralınca) kutucukları yeniden boyutlandır
+var lastW=0;
+if(window.ResizeObserver) new ResizeObserver(function(en){var w=Math.round(en[0].contentRect.width);if(w!==lastW){lastW=w;$('editor').querySelectorAll('textarea').forEach(grow)}}).observe($('editor'));
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){$('editor').querySelectorAll('textarea').forEach(grow)});
+
+var stored=null; try{stored=localStorage.getItem('valtekToken')}catch(e){}
+if(stored) login(stored,true);
+})();
+</script>
+</body>
+</html>

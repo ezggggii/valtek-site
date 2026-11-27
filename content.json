@@ -1,0 +1,82 @@
+{
+  "site": {
+    "company": "VALTEK SAĞLIK TEKNOLOJİLERİ A.Ş.",
+    "city": "ATAŞEHİR/İSTANBUL",
+    "email": "info@valteksaglik.com.tr",
+    "web": "www.valteksaglik.com.tr"
+  },
+  "hero": {
+    "title": "VALTEK SAĞLIK TEKNOLOJİLERİ A.Ş."
+  },
+  "vision": {
+    "title": "Vizyonumuz",
+    "text": "İleri tıbbi teknolojileri sağlık profesyonelleriyle buluşturarak, daha iyi klinik sonuçlar ve daha yüksek yaşam kalitesi için değer yaratma."
+  },
+  "mission": {
+    "title": "Misyonumuz",
+    "text": "Hekimlerimize en yeni nesil teknolojileri ve kesintisiz klinik desteği sağlayarak hasta sonuçlarını iyileştirmek ve sağlıkta mükemmelliği desteklemek."
+  },
+  "about": {
+    "menu": "HAKKIMIZDA",
+    "title": "HAKKIMIZDA",
+    "lead": "VALTEK, geleceğin sağlık standartlarını bugünden şekillendirmek amacıyla kurulmuş yenilikçi bir medikal teknoloji kuruluşudur.",
+    "cards": [
+      "Tedavi süreçlerinin başarısında sahadaki uzmanlığın belirleyici olduğuna inanıyor; klinik destek alanındaki derin tecrübemizle fark yaratıyoruz.",
+      "Yeni nesil medikal teknolojileri ve ileri tedavi yöntemlerini sağlık profesyonelleriyle buluşturarak, hasta yaşam kalitesini dönüştüren güvenilir bir köprü görevi üstleniyoruz."
+    ]
+  },
+  "pioneering": {
+    "menu": "ÖNCÜLÜKLERİMİZ",
+    "title": "Öncülüklerimiz",
+    "subtitle": "Türkiye'de İLK Myval – TAVI lansmanı ve pazara sunulması",
+    "cards": [
+      "VALTEK Sağlık Teknolojileri, Meril Lifesciences – India ile gerçekleştirdiği iş birliği kapsamında MYVAL transkateter aort kapak sisteminin Türkiye pazarına girmesini sağlamıştır.",
+      "Sahadaki güçlü deneyimi, klinik know-how’ı ve TAVI alanındaki lansman tecrübesi sayesinde VALTEK; Meril marka Myval ürününün Türkiye’de kullanılabilmesi için gerekli SGK eşleştirme ve SUT geri ödeme süreçlerini başarıyla yöneterek ve ilgili resmi kurumlardan gerekli onayların alınmasını sağlamıştır.",
+      "Bu süreçlerin tamamlanmasının ardından Myval TAVI ürünü, VALTEK’in klinik deneyimi, saha organizasyonu ve pazar geliştirme gücüyle Türkiye pazarına sunulmuş ve Türkiye genelinde klinik kullanıma kazandırılmıştır.",
+      "VALTEK ayrıca, bir TAVI ürününün ilk kez Devlet Malzeme Ofisi (DMO) katalog sistemine dahil edilmesi sürecini başarıyla tamamlayarak ürünün DMO üzerinden kamu hastaneleri ve üniversite hastanelerinin kullanımına sunulmasına öncülük etmiştir.",
+      "Bu başarı, VALTEK’in yalnızca ürün tedariği sağlayan bir firma olmadığını; regülasyon, geri ödeme, pazar geliştirme, klinik uygulama ve saha organizasyonunu birlikte yönetebilen güçlü bir sağlık teknolojileri partneri olduğunu açıkça ortaya koymaktadır."
+    ]
+  },
+  "services": {
+    "menu": "HİZMETLERİMİZ",
+    "title": "HİZMETLERİMİZ VE KLİNİK UZMANLIK",
+    "lead": "VALTEK, dünya lideri tıbbi teknoloji firması MEDTRONIC'in TAVI Transkateter Aort Kalp Kapak sistemi ve RDN Renal Denervasyon ürünlerinin aynı zamanda satış ve pazarlama faaliyetlerini de bayi olarak yürütmektedir.",
+    "cards": [
+      "Klinik mükemmellik ve güvenilir saha desteği, yaptığımız her işin merkezindedir.",
+      "VALTEK, ileri düzey klinik uzmanlığı dünya standartlarındaki yeni nesil medikal teknolojilerle bir araya getirerek, hekimlerimize ve sağlık profesyonellerine en karmaşık girişimsel ve cerrahi prosedürlerde üstün bir çözüm ortaklığı sunmaktadır.",
+      "Deneyimli saha klinik ekibimiz; vaka öncesi planlamadan prosedür esnasında gerçek zamanlı teknik rehberliğe, hekim eğitimlerinden uygulama sonrası klinik takibe kadar her aşamada sağlık profesyonellerinin yanında yer alır.",
+      "Bu sayede, yenilikçi tedavi teknolojilerini güvenle sahaya taşıyarak hastaların en yüksek bakım standartlarına erişmesini sağlıyoruz."
+    ]
+  },
+  "activities": {
+    "menu": "RDN & TAVI"
+  },
+  "rdn": {
+    "title": "RDN – RENAL DENERVASYON",
+    "subtitle": "SATIŞ & KLİNİK DESTEK HİZMETLERİ",
+    "cards": [
+      "VALTEK, Medtronic Symplicity™ Renal Denervation (RDN) teknolojisinin Türkiye’de yaygınlaşmasına yönelik satış, saha organizasyonu ve klinik destek faaliyetlerini başarıyla yürütmektedir.",
+      "Türkiye genelinde çok sayıda kamu ve özel sağlık merkezinde gerçekleştirilen uygulamalarda sağladığımız kapsamlı klinik destek ve saha hizmetleriyle, renal denervasyon tedavisinin daha fazla hastaya ulaşmasına ve bu terapinin Türkiye’de gelişmesine önemli katkı sağladık.",
+      "Yıllık yaklaşık 300 adetlik RDN satış hacmine ulaşan VALTEK, güçlü saha organizasyonu, klinik deneyimi ve hekimlerle yakın iş birliği sayesinde renal denervasyon alanında da önemli bir pazar deneyimi kazanmıştır.",
+      "VALTEK’in RDN alanındaki yaklaşımı; satışın ötesinde, klinik eğitim, uygulama desteği, merkez geliştirme ve terapinin yaygınlaştırılmasını kapsayan bütüncül bir model üzerine kuruludur."
+    ]
+  },
+  "tavi": {
+    "title": "TAVI",
+    "subtitle": "SATIŞ & KLİNİK DESTEK HİZMETLERİ",
+    "cards": [
+      "2025 yılında VALTEK, Medtronic Evolut Pro/Pro+ TAVI ürününün Türkiye’deki satış ve klinik destek süreçlerinde aktif rol üstlenmiştir.",
+      "TAVI alanındaki güçlü klinik deneyimimiz, deneyimli saha ekibimiz ve yaygın merkez organizasyonumuz sayesinde, Medtronic ile yakın iş birliği içerisinde ürünün farklı sağlık merkezlerinde etkin kullanımına yönelik kapsamlı satış ve klinik destek hizmetleri sunulmuştur.",
+      "VALTEK’in sahip olduğu klinik know-how, saha deneyimi ve hekimlerle güçlü iş birlikleri, TAVI alanında etkin ve sürdürülebilir bir satış hacminin oluşturulmasına önemli katkı sağlamıştır.",
+      "Bu deneyim, VALTEK’in yalnızca ürün tedariği ve satışını gerçekleştiren bir firma olmadığını; pazar geliştirme, merkez yapılanması, hekim ilişkileri, klinik uygulama ve eğitim süreçlerini birlikte yönetebilen güçlü bir sağlık teknolojileri partneri olduğunu ortaya koymaktadır.",
+      "VALTEK, uluslararası medikal teknoloji şirketleriyle iş birliği içerisinde, yenilikçi ürünlerin Türkiye pazarına kazandırılması, yaygınlaştırılması ve klinik kullanıma başarıyla entegre edilmesi konusunda güçlü bir deneyime sahiptir."
+    ]
+  },
+  "contact": {
+    "menu": "İLETİŞİM",
+    "title": "İletişim",
+    "address": "CANAN BUSINESS CENTER, 4/48\nKAT: 7 · ATAŞEHİR/İSTANBUL",
+    "mapCaption": "CANAN BUSINESS CENTER · ATAŞEHİR/İSTANBUL",
+    "mapQuery": "Canan Business Center Ataşehir İstanbul"
+  }
+}
