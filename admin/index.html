@@ -55,8 +55,10 @@ a{color:var(--bordo)}
 .login{max-width:620px;margin:48px auto;padding:0 20px}
 .login .box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--bordo);padding:28px}
 .login h2{font-size:22px;margin-bottom:6px}
-.login ol{padding-left:20px;margin:14px 0}
-.login li{margin-bottom:6px}
+.login{max-width:420px}
+.lform{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.lform input{margin-bottom:10px}
+.lform button{padding:12px;font-size:15px;margin-top:4px}
 .row-inline{display:flex;gap:10px;margin-top:8px}
 .row-inline input{flex:1}
 .check{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:10px}
@@ -108,21 +110,14 @@ a{color:var(--bordo)}
 
 <div class="login" id="login">
   <div class="box">
-    <h2>Panele giriş</h2>
-    <p class="hint">Panel, site dosyalarını GitHub üzerinden günceller. Bunun için bir kez GitHub erişim anahtarı (token) oluşturmanız gerekir.</p>
-    <ol class="hint">
-      <li>GitHub hesabınıza girin ve <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">yeni token oluşturma sayfasını</a> açın.</li>
-      <li><b>Token name:</b> valtek panel. <b>Expiration:</b> istediğiniz süre (ör. 1 yıl).</li>
-      <li><b>Repository access:</b> “Only select repositories” → <b>valtek-site</b>.</li>
-      <li><b>Permissions → Repository permissions → Contents:</b> “Read and write”.</li>
-      <li><b>Generate token</b> deyin, çıkan anahtarı kopyalayıp aşağıya yapıştırın.</li>
-    </ol>
-    <label for="token">GitHub token</label>
-    <div class="row-inline">
-      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
-      <button id="btnLogin" class="primary" type="button">Bağlan</button>
-    </div>
-    <label class="check"><input type="checkbox" id="remember" checked> Bu bilgisayarda hatırla</label>
+    <h2>Yönetici girişi</h2>
+    <form id="loginForm" class="lform">
+      <label for="user">Kullanıcı adı</label>
+      <input id="user" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <label for="pass">Şifre</label>
+      <input id="pass" type="password" autocomplete="current-password">
+      <button id="btnLogin" class="primary" type="submit">Giriş yap</button>
+    </form>
   </div>
 </div>
 
@@ -140,10 +135,10 @@ a{color:var(--bordo)}
 <script>
 (function(){
 'use strict';
-var OWNER='ezggggii', REPO='valtek-site', BRANCH='main', API='https://api.github.com';
+var FN='/.netlify/functions/admin';
 var SITE_URL='https://valtekdemo.netlify.app/';
 var R=window.ValtekRender;
-var token='', baseSha=null, saved=null, data=null, lastDeleted=null, undoTimer=null, busy=false;
+var session='', baseSha=null, saved=null, data=null, lastDeleted=null, undoTimer=null, busy=false;
 
 var $=function(id){return document.getElementById(id)};
 
@@ -151,54 +146,50 @@ var $=function(id){return document.getElementById(id)};
 function msg(type, html){var m=$('msg');m.className='msg show '+type;m.innerHTML=html;if(type!=='info')window.scrollTo({top:0,behavior:'smooth'})}
 function clearMsg(){$('msg').className='msg'}
 function escH(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function clone(o){return JSON.parse(JSON.stringify(o))}
 function isDirty(){return saved!==null && JSON.stringify(data)!==saved}
-function b64ToUtf8(b){var bin=atob(b.replace(/\s/g,''));var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(u)}
 
-function gh(path, opts){
-  opts=opts||{};
-  return fetch(API+path,{method:opts.method||'GET',cache:'no-store',
-    headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
-    body:opts.body?JSON.stringify(opts.body):undefined
-  }).then(function(r){
+function api(body){
+  return fetch(FN,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){
     return r.text().then(function(t){
       var j=null;try{j=t?JSON.parse(t):null}catch(e){}
-      if(!r.ok){var e=new Error((j&&j.message)||('HTTP '+r.status));e.status=r.status;throw e}
+      if(!r.ok){var e=new Error((j&&j.message)||('HTTP '+r.status));e.status=r.status;e.data=j||{};throw e}
       return j;
     });
   });
 }
 function explain(e){
-  if(e.status===401) return 'Token geçersiz veya süresi dolmuş. Çıkış yapıp yeni token girin.';
-  if(e.status===403) return 'Token\'ın bu siteye yazma izni yok. Token ayarlarında “Contents: Read and write” seçili olmalı.';
-  if(e.status===404) return 'valtek-site deposu bulunamadı. Token oluştururken “valtek-site” seçildiğinden emin olun.';
-  if(e.status===409||e.status===422) return 'Site siz düzenlerken başka bir yerden güncellenmiş. Değişikliklerinizi bir yere kopyalayıp sayfayı yenileyin.';
+  var d=e.data||{};
+  if(d.error==='login') return 'Kullanıcı adı veya şifre hatalı.';
+  if(d.error==='session') return 'Oturum süresi doldu. Lütfen sayfayı yenileyip tekrar giriş yapın.';
+  if(d.error==='setup') return 'Panel kurulumu henüz tamamlanmamış. Site yöneticisine haber verin.';
+  if(d.error==='conflict') return 'Site siz düzenlerken başka bir yerden güncellenmiş. Değişikliklerinizi bir yere kopyalayıp sayfayı yenileyin.';
+  if(d.error==='invalid') return 'Boş alan veya kutucuk var.';
+  if(d.error==='github') return 'Site dosyalarına ulaşılamadı. Biraz sonra tekrar deneyin; sorun sürerse site yöneticisine haber verin.';
   if(!e.status) return 'Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.';
   return 'Beklenmeyen hata: '+escH(e.message);
 }
 
 // ---------- giriş ----------
-function login(t, remember){
-  token=t.trim();
-  if(!token){msg('err','Lütfen token yapıştırın.');return}
-  msg('info','Bağlanılıyor…');
-  gh('/repos/'+OWNER+'/'+REPO+'/git/ref/heads/'+BRANCH).then(function(ref){
-    baseSha=ref.object.sha;
-    return gh('/repos/'+OWNER+'/'+REPO+'/contents/content.json?ref='+baseSha);
-  }).then(function(f){
-    var c=JSON.parse(b64ToUtf8(f.content));
-    if(R.validate(c).length && !c.site) throw new Error('content.json okunamadı');
-    try{ if(remember) localStorage.setItem('valtekToken',token); else localStorage.removeItem('valtekToken'); }catch(e){}
-    data=c; saved=JSON.stringify(c);
+function load(){
+  return api({action:'load',session:session}).then(function(r){
+    data=r.content; baseSha=r.base; saved=JSON.stringify(data);
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
     ['btnSave','btnReset','btnLogout','btnPreview'].forEach(function(id){$(id).classList.remove('hidden')});
     clearMsg(); build(); refresh();
-  }).catch(function(e){
-    if(!e.status&&window.console)console.error(e);
-    token='';
-    try{localStorage.removeItem('valtekToken')}catch(x){}
-    msg('err',explain(e));
   });
+}
+function login(){
+  var u=$('user').value.trim(), p=$('pass').value;
+  if(!u||!p){msg('err','Kullanıcı adı ve şifreyi girin.');return}
+  $('btnLogin').disabled=true; msg('info','Giriş yapılıyor…');
+  api({action:'login',user:u,pass:p}).then(function(r){
+    session=r.session;
+    try{sessionStorage.setItem('valtekSession',session)}catch(e){}
+    return load();
+  }).catch(function(e){
+    session=''; msg('err',explain(e));
+  }).then(function(){$('btnLogin').disabled=false});
 }
 
 // ---------- form ----------
@@ -332,31 +323,18 @@ function save(){
   var errs=R.validate(data);
   if(errs.length){msg('err','<b>Kaydedilmedi.</b> Önce şunları düzeltin:<ul>'+errs.map(function(e){return'<li>'+escH(e)+'</li>'}).join('')+'</ul>');return}
   if(!isDirty()){msg('info','Kaydedilecek bir değişiklik yok.');return}
-  var html, json=JSON.stringify(data,null,2)+'\n';
-  try{ html=R.render(data); check(html); }
+  try{ check(R.render(data)); }
   catch(e){ msg('err','Sayfa oluşturulurken sorun çıktı, kaydedilmedi: '+escH(e.message)); return }
 
   busy=true; $('btnSave').disabled=true; $('btnSave').textContent='Kaydediliyor…'; msg('info','Kaydediliyor…');
-  var repo='/repos/'+OWNER+'/'+REPO, newSha;
-  gh(repo+'/git/commits/'+baseSha).then(function(commit){
-    return Promise.all([
-      gh(repo+'/git/blobs',{method:'POST',body:{content:html,encoding:'utf-8'}}),
-      gh(repo+'/git/blobs',{method:'POST',body:{content:json,encoding:'utf-8'}})
-    ]).then(function(b){
-      return gh(repo+'/git/trees',{method:'POST',body:{base_tree:commit.tree.sha,tree:[
-        {path:'index.html',mode:'100644',type:'blob',sha:b[0].sha},
-        {path:'content.json',mode:'100644',type:'blob',sha:b[1].sha}]}});
-    });
-  }).then(function(tree){
-    return gh(repo+'/git/commits',{method:'POST',body:{message:'Kontrol paneli: içerik güncellendi',tree:tree.sha,parents:[baseSha]}});
-  }).then(function(c){
-    newSha=c.sha;
-    return gh(repo+'/git/refs/heads/'+BRANCH,{method:'PATCH',body:{sha:newSha,force:false}});
-  }).then(function(){
-    baseSha=newSha; saved=JSON.stringify(data); changed();
+  var sent=JSON.stringify(data);
+  api({action:'save',session:session,content:data,base:baseSha}).then(function(r){
+    baseSha=r.base; saved=sent; changed();
     msg('ok','<b>Kaydedildi.</b> Site yaklaşık 1 dakika içinde güncellenir: <a href="'+SITE_URL+'" target="_blank" rel="noopener">'+SITE_URL.replace('https://','')+'</a>');
   }).catch(function(e){
-    msg('err','<b>Kaydedilmedi.</b> '+explain(e)+' Site eski haliyle çalışmaya devam ediyor.');
+    var d=e.data||{};
+    var extra=d.errors?'<ul>'+d.errors.map(function(x){return'<li>'+escH(x)+'</li>'}).join('')+'</ul>':'';
+    msg('err','<b>Kaydedilmedi.</b> '+explain(e)+extra+' Site eski haliyle çalışmaya devam ediyor.');
   }).then(function(){busy=false;$('btnSave').disabled=false;$('btnSave').textContent='Siteye kaydet'});
 }
 // Oluşan sayfanın bütün bölümleri ve kutucukları içerdiğini doğrula
@@ -379,11 +357,10 @@ $('btnReset').addEventListener('click',function(){
 });
 $('btnLogout').addEventListener('click',function(){
   if(isDirty()&&!window.confirm('Kaydedilmemiş değişiklikler silinecek. Çıkılsın mı?'))return;
-  try{localStorage.removeItem('valtekToken')}catch(e){}
+  try{sessionStorage.removeItem('valtekSession')}catch(e){}
   location.reload();
 });
-$('btnLogin').addEventListener('click',function(){login($('token').value,$('remember').checked)});
-$('token').addEventListener('keydown',function(e){if(e.key==='Enter')login($('token').value,$('remember').checked)});
+$('loginForm').addEventListener('submit',function(e){e.preventDefault();login()});
 window.addEventListener('beforeunload',function(e){if(isDirty()){e.preventDefault();e.returnValue=''}});
 
 // Genişlik değişince (önizleme açılınca, pencere daralınca) kutucukları yeniden boyutlandır
@@ -391,8 +368,8 @@ var lastW=0;
 if(window.ResizeObserver) new ResizeObserver(function(en){var w=Math.round(en[0].contentRect.width);if(w!==lastW){lastW=w;$('editor').querySelectorAll('textarea').forEach(grow)}}).observe($('editor'));
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){$('editor').querySelectorAll('textarea').forEach(grow)});
 
-var stored=null; try{stored=localStorage.getItem('valtekToken')}catch(e){}
-if(stored) login(stored,true);
+var stored=null; try{stored=sessionStorage.getItem('valtekSession')}catch(e){}
+if(stored){session=stored;load().catch(function(){session='';try{sessionStorage.removeItem('valtekSession')}catch(x){}clearMsg()})}
 })();
 </script>
 </body>
